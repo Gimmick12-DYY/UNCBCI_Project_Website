@@ -59,134 +59,120 @@
     "affiliation": "UNC"
   },
   {
-    "id": "anudeep-deekonda",
-    "name": "Anudeep Deekonda",
-    "role": "Graduate",
-    "projectRole": "RTL Design",
-    "major": "Electrical Engineering",
-    "bio": "An Electrical Engineering graduate from USC specializing in ASIC/Digital Design and Low-Power Computer Architecture. Currently serving as a BCI Processor Design Intern under Prof. Raghav's research group, where I manage the RTL to GDSII Physical Design flow and optimize neural decoding algorithms for hardware integration.",
-    "photoUrl": "/people/anudeep-deekonda.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "saidatha-kasani",
-    "name": "Saidatha Kasani",
-    "preferredName": "Sai",
+    "id": "bani-sond",
+    "name": "Bani Sond",
     "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Business",
-    "bio": "Hey, my name is Sai! I'm a double major in Computer Science and Business with a minor in math. Some cool things about me are that I'm a powerlifting world champion, I'm training to be a Red Bull stuntman, and I play the guitar!",
-    "photoUrl": "/people/saidatha-kasani.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "rathishsai-surineni",
-    "name": "Rathishsai Surineni",
-    "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Neuroscience",
-    "bio": "I am a Neuroscience Major and a sophomore/second year. Broadly, I am interested in computer-based applications of neuroscience, but specifically, I am interested in the role of the vagus nerve in epilepsy.",
-    "photoUrl": "/people/rathishsai-surineni.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "anish-sharma",
-    "name": "Anish Sharma",
-    "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Mathematics",
-    "bio": "Computer Science and Mathematics sophomore, interested in all applications of technology. Loves to play basketball and go to the gym.",
-    "photoUrl": "/people/anish-sharma.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "jason-li",
-    "name": "Jason Li",
-    "role": "Undergraduate",
-    "projectRole": "Verification",
-    "major": "Computer Science",
-    "bio": "I am a second year computer science major. I want to gain experience in a team environment and with verification systems.",
-    "photoUrl": "/people/jason-li.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "jingyi-fan",
-    "name": "Jingyi Fan",
-    "role": "Undergraduate",
-    "projectRole": "Embedded Systems",
-    "major": "Computer Science & Mathematics",
-    "bio": "I am a freshman double majoring in Computer Science and Mathematics. I am interested in embedded systems and brain–computer interfaces, particularly in how computing systems can interact with neural signals and real-world devices.",
-    "photoUrl": "/people/jingyi-fan.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "brenton-lian",
-    "name": "Brenton Lian",
-    "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Data Science",
-    "bio": "Computer Science and Data Science double major, history minor. Primary research is in cybersecurity but previous experience and interest in human computer interaction work and health related applications of computer science.",
-    "photoUrl": "/people/brenton-lian.jpg",
-    "affiliation": "UNC"
-  },
-  {
-    "id": "ye-mon-thant",
-    "name": "Ye Mon Thant",
-    "role": "Undergraduate",
-    "projectRole": "Systems Engineering",
-    "major": "Computer Science",
-    "bio": "I'm Ye Mon, a senior studying Computer Science at UNC. I'm passionate about efficiency and will be volunteering on the systems engineering side of this BCI project.",
+    "major": "Biomedical Engineering",
+    "bio": "",
     "photoUrl": "",
     "affiliation": "UNC"
   },
   {
-    "id": "david-li",
-    "name": "David Li",
+    "id": "elijah-moss",
+    "name": "Elijah Moss",
     "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Mathematics",
-    "bio": "Hi! I'm David, a sophomore at UNC studying computer science and mathematics. I'm interested in low level development and infrastructure. In my free time, I like to play tennis and ping pong.",
-    "photoUrl": "/people/david-li.jpg",
+    "major": "Biomedical Engineering",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
-    "id": "ethan-bonsall",
-    "name": "Ethan Bonsall",
+    "id": "heather-robinson",
+    "name": "Heather Robinson",
     "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Data Science",
-    "bio": "Junior studying Computer Science and Data Science, with an interest in research that has a direct path to helping people and creating practical real-world impact.",
-    "photoUrl": "/people/ethan-bonsall.jpg",
+    "major": "Biology",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
-    "id": "douglas-parker",
-    "name": "Douglas Parker",
+    "id": "jahnavi-kumar",
+    "name": "Jahnavi Kumar",
     "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Data Science",
-    "bio": "I am a second year student studying Computer Science and Data Science. My research interests lie in open source hardware design, machine learning, and local compute.",
-    "photoUrl": "/people/douglas-parker.jpg",
+    "major": "Software",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
-    "id": "xiao-tan",
-    "name": "Xiao Tan",
+    "id": "michael-jenkins",
+    "name": "Michael Jenkins",
     "role": "Undergraduate",
-    "projectRole": "TBD",
     "major": "Computer Science",
-    "bio": "Junior at UNC Chapel Hill interested in hardware security, computer architecture, low-level systems, and logic/verification.",
-    "photoUrl": "/people/xiao-tan.jpg",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
-    "id": "vihan-patil",
-    "name": "Vihan Patil",
+    "id": "neil-tapita",
+    "name": "Neil Tapita",
     "role": "Undergraduate",
-    "projectRole": "TBD",
-    "major": "Computer Science & Mathematics",
-    "bio": "Hi! I am a student at UNC studying CS and Math interested in the intersection of low-level embedded systems programming and machine learning.",
-    "photoUrl": "/people/vihan-patil.jpg",
+    "major": "Biomedical Engineering",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "noa-druyan",
+    "name": "Noa Druyan",
+    "role": "Undergraduate",
+    "major": "Data Science & Economics",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "sebastian-ochenatu",
+    "name": "Sebastian Ochenatu",
+    "role": "Undergraduate",
+    "major": "Computer Science & Neuroscience",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "shlok-bhutani",
+    "name": "Shlok Bhutani",
+    "role": "Undergraduate",
+    "major": "Computer Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "varsha-suryadevara",
+    "name": "Varsha Suryadevara",
+    "role": "Undergraduate",
+    "major": "Data Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "vivi-revathi",
+    "name": "Vivi Revathi",
+    "role": "Undergraduate",
+    "major": "Computer Science & Statistics",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "yusuf-kusibati",
+    "name": "Yusuf Kusibati",
+    "role": "Undergraduate",
+    "major": "Computer Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "tarik-baysal",
+    "name": "Tarik Baysal",
+    "role": "Undergraduate",
+    "major": "Biomedical Engineering",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
@@ -194,30 +180,87 @@
     "name": "Noah Stiggins",
     "role": "Undergraduate",
     "projectRole": "TBD",
-    "major": "Computer Science & Business Administration",
     "bio": "Hello! I am a freshman pursuing a double major in Computer Science B.S. and Business Administration B.S.B.A. My primary interest is in Cybersecurity and the way that we interact with the internet in our daily lives.",
     "photoUrl": "/people/noah-stiggins.jpg",
     "affiliation": "UNC"
   },
   {
-    "id": "xinyue-yang",
-    "name": "Xinyue Yang",
-    "preferredName": "Alice",
+    "id": "kevin-chen",
+    "name": "Kevin Chen",
     "role": "Undergraduate",
-    "projectRole": "Embedded Systems",
-    "major": "Computer Science & Statistics",
-    "bio": "Xinyue is a sophomore at UNC–Chapel Hill majoring in Computer Science and Statistics. She is a member of the Embedded Team, with research interests in embedded systems and full-stack development.",
-    "photoUrl": "/people/xinyue-yang.jpg",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
-    "id": "sanya-saqib",
-    "name": "Sanya Saqib",
+    "id": "jingyi-fan",
+    "name": "Jingyi Fan",
     "role": "Undergraduate",
-    "projectRole": "Software Engineering",
+    "projectRole": "Embedded Systems",
     "major": "Computer Science",
-    "bio": "I am a freshman majoring in Computer Science with minors in Business Administration and Arabic, working on the Software Engineering team for the project. I'm interested in building impactful, human-centered technologies, and outside of academics, I enjoy photography and watching Formula 1!",
-    "photoUrl": "/people/sanya-saqib.jpg",
+    "bio": "I am a freshman double majoring in Computer Science and Mathematics. I am interested in embedded systems and brain–computer interfaces, particularly in how computing systems can interact with neural signals and real-world devices.",
+    "photoUrl": "/people/jingyi-fan.jpg",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "douglas-parker",
+    "name": "Douglas Parker",
+    "role": "Undergraduate",
+    "projectRole": "TBD",
+    "major": "Computer Science",
+    "bio": "I am a second year student studying Computer Science and Data Science. My research interests lie in open source hardware design, machine learning, and local compute.",
+    "photoUrl": "/people/douglas-parker.jpg",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "siddharth-malireddi",
+    "name": "Siddharth Malireddi",
+    "role": "Undergraduate",
+    "major": "Computer Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "anudeep-deekonda",
+    "name": "Anudeep Deekonda",
+    "role": "Alumni",
+    "projectRole": "RTL Design",
+    "major": "Electrical Engineering",
+    "bio": "An Electrical Engineering graduate from USC specializing in ASIC/Digital Design and Low-Power Computer Architecture. Currently serving as a BCI Processor Design Intern under Prof. Raghav's research group, where I manage the RTL to GDSII Physical Design flow and optimize neural decoding algorithms for hardware integration.",
+    "photoUrl": "/people/anudeep-deekonda.jpg",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "salman-azmi",
+    "name": "Salman Azmi",
+    "role": "Alumni",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "doreen-sisanalli",
+    "name": "Doreen Sisanalli",
+    "role": "Alumni",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "william-pearson",
+    "name": "William Pearson",
+    "role": "Alumni",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "rakesh-kunduru",
+    "name": "Rakesh Kunduru",
+    "role": "Alumni",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   }
 ]

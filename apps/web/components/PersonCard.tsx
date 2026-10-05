@@ -72,6 +72,7 @@ export function PersonCard({
           {nameContent}
         </h3>
         {projectRole && <div className="text-xs font-semibold text-unc uppercase tracking-wider mt-1">{projectRole}</div>}
+        {major && <div className="text-xs text-gray-500 mt-1">{major}</div>}
         {affiliation && <div className="text-xs text-gray-400 mt-0.5">{affiliation}</div>}
       </div>
 

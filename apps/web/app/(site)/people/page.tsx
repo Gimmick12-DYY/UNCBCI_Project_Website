@@ -60,6 +60,7 @@ export default function PeoplePage() {
   const uncGrads = sortByLastName(graduates.filter(p => !p.affiliation || p.affiliation === 'UNC'));
   const princetonGrads = sortByLastName(graduates.filter(p => p.affiliation === 'Princeton'));
   const undergraduates = sortByLastName(people.filter(p => p.role === 'Undergraduate'));
+  const alumni = sortByLastName(people.filter(p => p.role === 'Alumni'));
 
   return (
     <div>
@@ -112,6 +113,9 @@ export default function PeoplePage() {
         )}
         <Section title="Undergraduate Students">
           {undergraduates.map(p => <PersonCard key={p.id} {...p} />)}
+        </Section>
+        <Section title="Alumni">
+          {alumni.map(p => <PersonCard key={p.id} {...p} />)}
         </Section>
       </div>
     </div>
