@@ -227,8 +227,8 @@
     "role": "Alumni",
     "projectRole": "RTL Design",
     "major": "Electrical Engineering",
-    "bio": "An Electrical Engineering graduate from USC specializing in ASIC/Digital Design and Low-Power Computer Architecture. Currently serving as a BCI Processor Design Intern under Prof. Raghav's research group, where I manage the RTL to GDSII Physical Design flow and optimize neural decoding algorithms for hardware integration.",
-    "photoUrl": "/people/anudeep-deekonda.jpg",
+    "bio": "",
+    "photoUrl": "",
     "affiliation": "UNC"
   },
   {
@@ -259,6 +259,116 @@
     "id": "rakesh-kunduru",
     "name": "Rakesh Kunduru",
     "role": "Alumni",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "saidatha-kasani",
+    "name": "Saidatha Kasani",
+    "preferredName": "Sai",
+    "role": "Alumni",
+    "major": "Computer Science & Business",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "rathishsai-surineni",
+    "name": "Rathishsai Surineni",
+    "role": "Alumni",
+    "major": "Neuroscience",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "anish-sharma",
+    "name": "Anish Sharma",
+    "role": "Alumni",
+    "major": "Computer Science & Mathematics",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "jason-li",
+    "name": "Jason Li",
+    "role": "Alumni",
+    "major": "Computer Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "brenton-lian",
+    "name": "Brenton Lian",
+    "role": "Alumni",
+    "major": "Computer Science & Data Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "ye-mon-thant",
+    "name": "Ye Mon Thant",
+    "role": "Alumni",
+    "major": "Computer Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "david-li",
+    "name": "David Li",
+    "role": "Alumni",
+    "major": "Computer Science & Mathematics",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "ethan-bonsall",
+    "name": "Ethan Bonsall",
+    "role": "Alumni",
+    "major": "Computer Science & Data Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "xiao-tan",
+    "name": "Xiao Tan",
+    "role": "Alumni",
+    "major": "Computer Science",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "vihan-patil",
+    "name": "Vihan Patil",
+    "role": "Alumni",
+    "major": "Computer Science & Mathematics",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "xinyue-yang",
+    "name": "Xinyue Yang",
+    "preferredName": "Alice",
+    "role": "Alumni",
+    "major": "Computer Science & Statistics",
+    "bio": "",
+    "photoUrl": "",
+    "affiliation": "UNC"
+  },
+  {
+    "id": "sanya-saqib",
+    "name": "Sanya Saqib",
+    "role": "Alumni",
+    "major": "Computer Science",
     "bio": "",
     "photoUrl": "",
     "affiliation": "UNC"

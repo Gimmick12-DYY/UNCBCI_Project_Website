@@ -50,6 +50,41 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+function displayName(name: string, preferredName?: string) {
+  if (!preferredName) return name;
+  const parts = name.trim().split(/\s+/);
+  const last = parts.length > 1 ? parts[parts.length - 1] : '';
+  return last ? `${preferredName} ${last}` : preferredName;
+}
+
+function AlumniList({ people }: { people: Person[] }) {
+  if (people.length === 0) return null;
+
+  return (
+    <section className="py-8 border-b border-gray-100 last:border-0">
+      <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+        <span className="w-1 h-6 bg-unc rounded-full"></span>
+        Alumni
+      </h2>
+      <ul className="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden bg-white">
+        {people.map((p) => (
+          <li
+            key={p.id}
+            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-5 py-3.5 hover:bg-gray-50/80 transition-colors"
+          >
+            <span className="font-medium text-gray-900">
+              {displayName(p.name, p.preferredName)}
+            </span>
+            <span className="text-sm text-gray-500">
+              {[p.major, p.projectRole].filter(Boolean).join(' · ') || 'Former team member'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function PeoplePage() {
   const people = peopleData as Person[];
 
@@ -114,9 +149,7 @@ export default function PeoplePage() {
         <Section title="Undergraduate Students">
           {undergraduates.map(p => <PersonCard key={p.id} {...p} />)}
         </Section>
-        <Section title="Alumni">
-          {alumni.map(p => <PersonCard key={p.id} {...p} />)}
-        </Section>
+        <AlumniList people={alumni} />
       </div>
     </div>
   );
