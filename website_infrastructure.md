@@ -6,8 +6,6 @@ We aim to create a project website for the ongoing Brain-Computer-Interface Proj
 3) https://carbonconnect.eco/
 4) https://modeci.org/
 
-For the sake of easier demo, we will use vercel for deployment of the website, so initialization of the vercel env is vital. 
-
 The website should have these basic pages:
 1) Main page, where we can find the overview of the whole project, under main page, there should be a rolling news update section in which we can find all the recent updates of the project
 2) Research/Study/Publication page, where details can be found, for example the publications related with the project

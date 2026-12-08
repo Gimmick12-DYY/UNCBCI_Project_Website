@@ -17,8 +17,4 @@ pm run dev (runs apps/web).
 pm run build; Start: 
 pm run start.
 
-Vercel:
-- In Vercel, set the project Root Directory to pps/web.
-- Or run ercel link from pps/web to create .vercel project files.
-
 Note: Initial data lives in packages/core/data/*.json and is served via API routes and imported directly into server components.
