@@ -2,6 +2,11 @@ import React from 'react';
 import peopleData from '../../../data/people.json';
 import { PersonCard } from '../../../components';
 
+export const metadata = {
+  title: 'People',
+  description: 'Meet the researchers, students, and collaborators behind BrainScan.',
+};
+
 type Person = {
   id: string;
   name: string;

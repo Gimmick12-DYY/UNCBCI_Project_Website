@@ -142,7 +142,8 @@ export default function AdminPage() {
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto flex items-center justify-center py-32">
-        <div className="animate-spin w-8 h-8 border-4 border-unc border-t-transparent rounded-full" />
+        <div role="status" className="sr-only">Loading updates…</div>
+        <div aria-hidden="true" className="animate-spin w-8 h-8 border-4 border-unc border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -150,19 +151,21 @@ export default function AdminPage() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8 space-y-8">
       {/* Toast */}
+      <div role="status" aria-live="polite" className="sr-only">{toast?.message}</div>
       {toast && (
         <div
+          aria-hidden="true"
           className={`fixed top-6 right-6 z-50 px-6 py-3 rounded-xl shadow-lg text-white font-medium transition-all ${
-            toast.type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            toast.type === 'success' ? 'bg-green-700' : 'bg-red-700'
           }`}
         >
           <div className="flex items-center gap-2">
             {toast.type === 'success' ? (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" focusable="false" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             )}
@@ -185,7 +188,7 @@ export default function AdminPage() {
         </h2>
 
         {sortedNews.length === 0 ? (
-          <div className="card p-8 text-center text-gray-400">
+          <div className="card p-8 text-center text-gray-500">
             No updates yet. Create your first one below!
           </div>
         ) : (
@@ -204,27 +207,27 @@ export default function AdminPage() {
                       className={`flex-shrink-0 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide ${
                         item.status === 'published'
                           ? 'bg-green-100 text-green-700'
-                          : 'bg-orange-100 text-orange-600'
+                          : 'bg-orange-100 text-orange-800'
                       }`}
                     >
                       {item.status}
                     </span>
                   </div>
-                  <div className="text-sm text-gray-400 flex items-center gap-3">
+                  <div className="text-sm text-gray-500 flex items-center gap-3">
                     <span>{new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                     {item.peopleIds && item.peopleIds.length > 0 && (
-                      <span className="text-gray-300">{item.peopleIds.length} people</span>
+                      <span>{item.peopleIds.length} people</span>
                     )}
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <button onClick={() => handleEdit(item)} className="p-2 text-gray-400 hover:text-unc hover:bg-unc/5 rounded-lg transition-colors" title="Edit">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <button type="button" onClick={() => handleEdit(item)} className="p-2 text-gray-600 hover:text-unc-ink hover:bg-unc/5 rounded-lg transition-colors" title="Edit" aria-label={`Edit "${item.title}"`}>
+                    <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
                   </button>
-                  <button onClick={() => handleDelete(item.id)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Delete">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <button type="button" onClick={() => handleDelete(item.id)} className="p-2 text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors" title="Delete" aria-label={`Delete "${item.title}"`}>
+                    <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
                   </button>
@@ -243,7 +246,7 @@ export default function AdminPage() {
               {editingId ? 'Edit Update' : 'Create New Update'}
             </h2>
             {editingId && (
-              <button onClick={resetForm} className="text-sm text-gray-500 hover:text-gray-700 underline transition-colors">
+              <button type="button" onClick={resetForm} className="text-sm text-gray-600 hover:text-gray-700 underline transition-colors">
                 Cancel
               </button>
             )}
@@ -251,9 +254,14 @@ export default function AdminPage() {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">Title</label>
+              <label htmlFor="news-title" className="block text-sm font-semibold text-gray-700">
+                Title <span aria-hidden="true" className="text-red-700">*</span>
+              </label>
               <input
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-unc/20 focus:border-unc transition-all outline-none text-gray-800 placeholder:text-gray-400"
+                id="news-title"
+                required
+                aria-required="true"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-unc/20 focus:border-unc transition-all outline-none text-gray-800 placeholder:text-gray-500"
                 placeholder="e.g. Breakthrough in neural signal decoding"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
@@ -261,25 +269,27 @@ export default function AdminPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">Summary</label>
+              <label htmlFor="news-summary" className="block text-sm font-semibold text-gray-700">Summary</label>
               <textarea
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-unc/20 focus:border-unc transition-all outline-none text-gray-800 placeholder:text-gray-400 min-h-[120px] resize-y"
+                id="news-summary"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-unc/20 focus:border-unc transition-all outline-none text-gray-800 placeholder:text-gray-500 min-h-[120px] resize-y"
                 placeholder="Brief summary of the update..."
                 value={summary}
                 onChange={e => setSummary(e.target.value)}
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">Status</label>
+            <fieldset className="space-y-2">
+              <legend className="block text-sm font-semibold text-gray-700 mb-2">Status</legend>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setStatus('published')}
+                  aria-pressed={status === 'published'}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     status === 'published'
                       ? 'bg-green-100 text-green-700 ring-1 ring-green-200'
-                      : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   Published
@@ -287,45 +297,47 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setStatus('draft')}
+                  aria-pressed={status === 'draft'}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     status === 'draft'
-                      ? 'bg-orange-100 text-orange-600 ring-1 ring-orange-200'
-                      : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                      ? 'bg-orange-100 text-orange-800 ring-1 ring-orange-200'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   Draft
                 </button>
               </div>
-            </div>
+            </fieldset>
 
-            <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">Team Members</label>
+            <fieldset className="space-y-2">
+              <legend className="block text-sm font-semibold text-gray-700 mb-2">Team Members</legend>
               <div className="max-h-64 overflow-y-auto border border-gray-200 rounded-xl bg-gray-50/50 p-2 space-y-1">
                 {people.map(p => (
                   <label
                     key={p.id}
-                    className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all hover:bg-white border border-transparent hover:border-gray-200 ${
+                    className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all hover:bg-white border border-transparent hover:border-gray-200 focus-within:ring-[3px] focus-within:ring-unc-dark ${
                       selectedPeopleIds.includes(p.id) ? 'bg-white border-unc/30 shadow-sm ring-1 ring-unc/10' : ''
                     }`}
                   >
                     <div
+                      aria-hidden="true"
                       className={`w-5 h-5 rounded flex items-center justify-center transition-colors ${
-                        selectedPeopleIds.includes(p.id) ? 'bg-unc text-white' : 'bg-gray-200 text-transparent'
+                        selectedPeopleIds.includes(p.id) ? 'bg-unc-ink text-white' : 'bg-white border-2 border-gray-500 text-transparent'
                       }`}
                     >
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <input type="checkbox" className="hidden" checked={selectedPeopleIds.includes(p.id)} onChange={() => handleTogglePerson(p.id)} />
+                    <input type="checkbox" className="sr-only" checked={selectedPeopleIds.includes(p.id)} onChange={() => handleTogglePerson(p.id)} />
                     <div className="flex-1">
                       <div className="text-sm font-medium text-gray-900">{p.name}</div>
-                      <div className="text-xs text-gray-400">{p.role}</div>
+                      <div className="text-xs text-gray-600">{p.role}</div>
                     </div>
                   </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
           </div>
         </div>
 
@@ -335,22 +347,22 @@ export default function AdminPage() {
           <div className="card overflow-hidden">
             <div className="p-8">
               <div className="flex items-center gap-2 mb-4">
-                <span className="px-3 py-1 rounded-full bg-unc/10 text-unc text-xs font-bold uppercase tracking-wider">Update</span>
-                <span className="text-gray-400 text-sm">{new Date().toLocaleDateString()}</span>
+                <span className="px-3 py-1 rounded-full bg-unc/10 text-unc-ink text-xs font-bold uppercase tracking-wider">Update</span>
+                <span className="text-gray-500 text-sm">{new Date().toLocaleDateString()}</span>
               </div>
               <h3 className="font-serif text-2xl text-gray-900 mb-4 leading-tight">
-                {title || <span className="text-gray-300 italic font-sans text-lg">Title will appear here...</span>}
+                {title || <span className="text-gray-500 italic font-sans text-lg">Title will appear here...</span>}
               </h3>
               <div className="text-gray-600 text-sm mb-6 leading-relaxed">
-                {summary || <span className="text-gray-300 italic">Summary will appear here...</span>}
+                {summary || <span className="text-gray-500 italic">Summary will appear here...</span>}
               </div>
               {selectedPeople.length > 0 && (
                 <div className="border-t border-gray-100 pt-6">
-                  <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Team</div>
+                  <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Team</div>
                   <div className="flex flex-wrap gap-2">
                     {selectedPeople.map(p => (
                       <div key={p.id} className="flex items-center gap-2 pr-3 py-1.5 pl-1.5 rounded-full bg-gray-50 border border-gray-200">
-                        <div className="w-6 h-6 rounded-full bg-gray-200 flex-shrink-0" />
+                        <div aria-hidden="true" className="w-6 h-6 rounded-full bg-gray-200 flex-shrink-0" />
                         <span className="text-sm text-gray-700">{p.name}</span>
                       </div>
                     ))}
@@ -359,11 +371,12 @@ export default function AdminPage() {
               )}
             </div>
             <div className="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center">
-              <span className="text-xs text-gray-400">
-                Status: <span className={status === 'published' ? 'text-green-500 font-medium' : 'text-orange-500 font-medium'}>{status}</span>
+              <span className="text-xs text-gray-500">
+                Status: <span className={status === 'published' ? 'text-green-700 font-medium' : 'text-orange-800 font-medium'}>{status}</span>
               </span>
               <button
-                className="btn-primary !py-2.5 !px-6 !text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                type="button"
+                className="btn-primary !py-2.5 !px-6 !text-sm disabled:!bg-gray-500 disabled:cursor-not-allowed"
                 disabled={!title.trim() || saving}
                 onClick={handleSubmit}
               >

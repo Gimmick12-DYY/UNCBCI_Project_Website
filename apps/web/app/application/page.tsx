@@ -3,7 +3,7 @@ import Link from 'next/link';
 import applicationsData from '../../data/applications.json';
 
 export const metadata = {
-  title: 'Applications | BrainScan',
+  title: 'Applications',
   description:
     'Research activities enabled by BrainScan: working memory, social neuroscience, retinal circuits, and microelectronics reliability across labs nationwide.',
 };
@@ -51,14 +51,14 @@ function SpecGrid({ specs }: { specs: UseCaseSpecs }) {
   ];
 
   return (
-    <div className="grid sm:grid-cols-2 gap-3 mb-8 p-5 rounded-xl bg-gray-50 border border-gray-100">
+    <dl className="grid sm:grid-cols-2 gap-3 mb-8 p-5 rounded-xl bg-gray-50 border border-gray-100">
       {entries.map((entry) => (
         <div key={entry.label}>
-          <dt className="text-xs font-semibold text-unc uppercase tracking-wider mb-1">{entry.label}</dt>
+          <dt className="text-xs font-semibold text-unc-ink uppercase tracking-wider mb-1">{entry.label}</dt>
           <dd className="text-sm text-gray-600 leading-relaxed">{entry.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
@@ -66,10 +66,10 @@ function UseCaseSection({ useCase, index }: { useCase: UseCase; index: number })
   return (
     <article id={useCase.id} className="scroll-mt-24">
       <div className="flex flex-wrap items-center gap-3 mb-4">
-        <span className="text-xs font-bold text-unc uppercase tracking-widest">Use Case {index + 1}</span>
-        <span className="text-gray-300">|</span>
+        <span className="text-xs font-bold text-unc-ink uppercase tracking-widest">Use Case {index + 1}</span>
+        <span className="text-gray-500">|</span>
         <span className="text-sm font-semibold text-gray-700">{useCase.lab}</span>
-        <span className="text-xs text-gray-400 bg-gray-50 px-2.5 py-1 rounded-full">{useCase.institution}</span>
+        <span className="text-xs text-gray-500 bg-gray-50 px-2.5 py-1 rounded-full">{useCase.institution}</span>
       </div>
       <h3 className="font-serif text-2xl text-gray-900 mb-4 leading-snug">{useCase.title}</h3>
       <p className="text-gray-600 leading-relaxed mb-6 font-medium">{useCase.summary}</p>
@@ -136,7 +136,7 @@ export default function ApplicationPage() {
                 {committedLabs.map((lab) => (
                   <tr key={`${lab.institution}-${lab.pi}`} className="align-top">
                     <td className="py-4 pr-4 text-gray-700 font-medium whitespace-nowrap">{lab.institution}</td>
-                    <td className="py-4 pr-4 text-unc font-medium whitespace-nowrap">{lab.pi}</td>
+                    <td className="py-4 pr-4 text-unc-ink font-medium whitespace-nowrap">{lab.pi}</td>
                     <td className="py-4 text-gray-500 leading-relaxed">{lab.research}</td>
                   </tr>
                 ))}
@@ -144,7 +144,7 @@ export default function ApplicationPage() {
             </table>
           </div>
           <div className="text-center mt-8">
-            <Link href="/partners" className="text-unc font-medium hover:text-unc-dark transition-colors text-sm inline-flex items-center gap-1 group">
+            <Link href="/partners" className="text-unc-ink font-medium hover:text-unc-dark transition-colors text-sm inline-flex items-center gap-1 group">
               View all partners
               <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </Link>
@@ -183,7 +183,7 @@ export default function ApplicationPage() {
               <a
                 key={useCase.id}
                 href={`#${useCase.id}`}
-                className="text-xs font-medium text-gray-500 hover:text-unc border border-gray-200 hover:border-unc/30 px-3 py-1.5 rounded-full transition-colors"
+                className="text-xs font-medium text-gray-500 hover:text-unc-ink border border-gray-200 hover:border-unc/30 px-3 py-1.5 rounded-full transition-colors"
               >
                 {useCase.lab}
               </a>

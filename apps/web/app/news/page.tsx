@@ -5,7 +5,7 @@ import { getPublishedNews } from '../../lib/news';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Updates | UNC BCI Project',
+  title: 'Updates',
   description: 'Latest news, announcements, and progress from the BrainScan project.',
 };
 
@@ -32,10 +32,10 @@ export default async function NewsIndexPage() {
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-unc opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-l-2xl"></div>
 
                 <div className="md:w-1/4 flex-shrink-0">
-                  <div className="text-xs font-bold text-unc uppercase tracking-wider mb-1">
+                  <div className="text-xs font-bold text-unc-ink uppercase tracking-wider mb-1">
                     {new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </div>
-                  <div className="text-xs text-gray-400">
+                  <div className="text-xs text-gray-500">
                     {new Date(item.date).toLocaleDateString('en-US', { weekday: 'long' })}
                   </div>
                 </div>
@@ -47,9 +47,9 @@ export default async function NewsIndexPage() {
                   {item.summary && (
                     <p className="text-gray-500 leading-relaxed line-clamp-2 text-sm">{item.summary}</p>
                   )}
-                  <div className="pt-1 flex items-center text-sm font-medium text-unc group-hover:text-unc-dark transition-colors">
+                  <div className="pt-1 flex items-center text-sm font-medium text-unc-ink group-hover:text-unc-dark transition-colors">
                     Read more
-                    <svg className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" focusable="false" className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </div>

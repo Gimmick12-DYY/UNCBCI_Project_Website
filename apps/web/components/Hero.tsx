@@ -9,7 +9,7 @@ export function Hero() {
         <div className="space-y-8">
           <h1 className="font-serif text-5xl md:text-6xl leading-[1.1] tracking-tight">
             Advancing{' '}
-            <span className="text-unc">Brain-Computer Interfaces</span>
+            <span className="text-unc-ink">Brain-Computer Interfaces</span>
           </h1>
 
           <p className="text-lg text-gray-500 leading-relaxed max-w-lg">

@@ -28,7 +28,10 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata = {
-  title: 'BrainScan | UNC BCI Project',
+  title: {
+    default: 'BrainScan | UNC BCI Project',
+    template: '%s | BrainScan',
+  },
   description: 'BrainScan: An Instrument for High-Bandwidth Real-Time Closed-Loop Neural Interfacing — Infinite Brain Lab at UNC Chapel Hill',
 };
 
@@ -36,8 +39,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${dmSerif.variable}`}>
       <body className="min-h-screen flex flex-col">
+        {/* WCAG 2.4.1 Bypass Blocks: first focusable element on every page */}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

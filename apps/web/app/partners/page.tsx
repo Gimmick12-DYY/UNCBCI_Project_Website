@@ -5,7 +5,7 @@ import { PartnerFlipCard } from '../../components/PartnerFlipCard';
 import type { PartnerFlipCardProps } from '../../components/PartnerFlipCard';
 
 export const metadata = {
-  title: 'Partners | BrainScan',
+  title: 'Partners',
   description: 'BrainScan collaborators and users in the inter-institutional network.',
 };
 

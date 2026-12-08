@@ -2,13 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Accessibility baseline: UNC-Chapel Hill Digital Accessibility Standard (WCAG 2.2 Level AA).
+ * https://digitalaccessibility.unc.edu/digital-accessibility-standards/
+ */
+
 :root {
-  --color-primary: #4B9CD3;
+  --color-primary: #4B9CD3;      /* Carolina Blue: decorative only (3.0:1 on white) */
+  --color-primary-ink: #1F6BA5;  /* Text and filled controls (5.7:1 on white) */
+  --focus-ring: #13294B;
   --color-bg: #F8FAFB;
   --color-surface: #FFFFFF;
   --color-text: #1a1a2e;
   --color-text-muted: #6b7280;
   --color-border: #e5e7eb;
+}
+
+html {
+  /* WCAG 2.4.11 Focus Not Obscured: keep focused/anchored content clear of the sticky header */
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -37,18 +49,72 @@ a {
   }
   .card:hover {
     @apply shadow-card-hover;
-    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      transform: translateY(-2px);
+    }
   }
   .section-label {
-    @apply text-xs font-semibold uppercase tracking-widest text-gray-400;
+    @apply text-xs font-semibold uppercase tracking-widest text-gray-500;
   }
   .btn-primary {
-    @apply inline-block bg-unc text-white font-semibold py-3 px-8 rounded-full hover:bg-unc-dark transition-all shadow-sm hover:shadow-md;
+    @apply inline-block bg-unc-ink text-white font-semibold py-3 px-8 rounded-full hover:bg-unc-dark transition-all shadow-sm hover:shadow-md;
   }
   .btn-secondary {
     @apply inline-block bg-slate-950 text-white font-semibold py-3 px-8 rounded-full hover:bg-gray-800 transition-all shadow-sm hover:shadow-md;
   }
   .btn-outline {
-    @apply inline-block border border-gray-200 text-gray-700 font-semibold py-3 px-8 rounded-full hover:border-unc hover:text-unc transition-all;
+    @apply inline-block border border-gray-200 text-gray-700 font-semibold py-3 px-8 rounded-full hover:border-unc-ink hover:text-unc-ink transition-all;
+  }
+}
+
+/* WCAG 2.4.7 Focus Visible: clear, high-contrast keyboard focus indicator everywhere */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.focus-on-dark:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* WCAG 2.4.1 Bypass Blocks: skip link, shown when focused */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #13294B;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #4B9CD3;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.2.2 / 2.3.3: honor the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast / forced colors: keep focus visible */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid CanvasText;
   }
 }

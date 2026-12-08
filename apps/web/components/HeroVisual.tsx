@@ -45,12 +45,12 @@ const aspects: AspectPanel[] = [
     hintPosition: 'top-[72%] left-1/2 -translate-x-1/2',
     footerRight: (
       <div className="flex items-center gap-2 shrink-0">
-        <span className="flex items-center gap-1 text-white/70 text-xs">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="flex items-center gap-1 text-white/90 text-xs">
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           128 Ch
         </span>
-        <span className="flex items-center gap-1 text-white/70 text-xs">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="flex items-center gap-1 text-white/90 text-xs">
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           30kHz
         </span>
       </div>
@@ -76,13 +76,13 @@ function PanelCard({
       {imageUrl && (
         <img
           src={imageUrl}
-          alt={label}
+          alt=""
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: imagePosition }}
         />
       )}
       <div className={`absolute inset-0 bg-gradient-to-t ${imageUrl ? 'from-black/70 via-black/20' : 'from-black/50 via-transparent'} to-transparent`} />
-      <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50" />
+      <div aria-hidden="true" className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50" />
       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
         <span className="text-white text-sm font-medium">{label}</span>
         {footerRight}
@@ -101,7 +101,21 @@ export function HeroVisual() {
       className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm ring-1 ring-gray-200/80"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setHovered(false);
+      }}
     >
+      {/* WCAG 2.1.1: keyboard users can reveal the same component panels that mouse users get on hover */}
+      <button
+        type="button"
+        aria-expanded={hovered}
+        aria-controls="hero-system-panels"
+        onClick={() => setHovered((h) => !h)}
+        className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bottom-3 focus:left-3 focus:bg-white focus:text-gray-900 focus:text-sm focus:font-semibold focus:px-3 focus:py-1.5 focus:rounded-full focus:shadow"
+      >
+        {hovered ? 'Hide system components' : 'Show system components'}
+      </button>
+
       {/* Unified system view */}
       <div
         className={`absolute inset-0 transition-all duration-700 ease-out ${
@@ -115,11 +129,11 @@ export function HeroVisual() {
             className="absolute inset-0 w-full h-full object-contain p-3"
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400">
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500">
             <div
               className={`relative transition-all duration-500 ${hovered ? 'opacity-20 scale-90' : 'opacity-100 scale-100'}`}
             >
-              <svg className="w-14 h-14 mb-2 opacity-50" fill="none" stroke="currentColor" strokeWidth={1.25} viewBox="0 0 24 24">
+              <svg aria-hidden="true" focusable="false" className="w-14 h-14 mb-2 opacity-50" fill="none" stroke="currentColor" strokeWidth={1.25} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
               </svg>
               <span className="text-sm font-semibold tracking-wide text-gray-500">BrainScan System</span>
@@ -163,7 +177,11 @@ export function HeroVisual() {
       />
 
       {/* Aspect panels — expand from system core */}
-      <div className="absolute inset-0 p-4 grid grid-cols-2 grid-rows-2 gap-4">
+      <div
+        id="hero-system-panels"
+        aria-hidden={!hovered}
+        className={`absolute inset-0 p-4 grid grid-cols-2 grid-rows-2 gap-4 ${hovered ? '' : 'pointer-events-none'}`}
+      >
         {aspects.map((aspect) => (
           <div
             key={aspect.label}

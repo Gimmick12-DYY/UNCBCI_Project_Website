@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CapabilityGrid } from '../../components/CapabilityGrid';
 
 export const metadata = {
-  title: 'About BrainScan | BrainScan',
+  title: 'About BrainScan',
   description: 'BrainScan: An Instrument for High-Bandwidth Real-Time Closed-Loop Neural Interfacing, funded by NSF MRI Grant #2510152.',
 };
 
@@ -37,12 +37,12 @@ export default function WhyPage() {
             href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2510152"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-unc/10 text-unc text-sm font-semibold mb-6 hover:bg-unc/15 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-unc/10 text-unc-ink text-sm font-semibold mb-6 hover:bg-unc/15 transition-colors"
           >
             <span>NSF MRI Grant #2510152</span>
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
+            </svg><span className="sr-only"> (opens in a new tab)</span>
           </a>
           <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
             About BrainScan
@@ -71,11 +71,11 @@ export default function WhyPage() {
           <div className="text-center mt-10 space-y-4">
             <p className="text-sm font-medium text-gray-700">Learn more about the system</p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8">
-              <Link href="/publications" className="text-unc font-medium hover:text-unc-dark transition-colors text-sm inline-flex items-center gap-1 group">
+              <Link href="/publications" className="text-unc-ink font-medium hover:text-unc-dark transition-colors text-sm inline-flex items-center gap-1 group">
                 View publications
                 <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </Link>
-              <Link href="/application" className="text-unc font-medium hover:text-unc-dark transition-colors text-sm inline-flex items-center gap-1 group">
+              <Link href="/application" className="text-unc-ink font-medium hover:text-unc-dark transition-colors text-sm inline-flex items-center gap-1 group">
                 Explore applications
                 <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </Link>
@@ -205,8 +205,8 @@ export default function WhyPage() {
                 <div className="flex items-center md:flex-col md:items-center gap-4 md:gap-3">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
                     t.active
-                      ? 'bg-unc text-white shadow-md shadow-unc/30'
-                      : 'bg-gray-100 text-gray-500'
+                      ? 'bg-unc-ink text-white shadow-md shadow-unc/30'
+                      : 'bg-gray-100 text-gray-700'
                   }`}>
                     {t.year}
                   </div>
@@ -244,7 +244,7 @@ export default function WhyPage() {
             rel="noreferrer"
             className="btn-outline"
           >
-            NSF Award Details &rarr;
+            NSF Award Details &rarr;<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </section>

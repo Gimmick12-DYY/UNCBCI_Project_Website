@@ -1,6 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 
+export const metadata = {
+  title: 'Product',
+  description: 'BrainScan hardware specifications and product overview.',
+};
+
 const specs = [
   { label: 'Neural Channels', value: '128+' },
   { label: 'Data Throughput', value: '>100 Mbps' },
@@ -45,7 +50,7 @@ export default function ProductPage() {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
           {specs.map((s) => (
             <div key={s.label} className="card p-6 text-center">
-              <div className="text-2xl font-bold text-unc font-mono mb-1">{s.value}</div>
+              <div className="text-2xl font-bold text-unc-ink font-mono mb-1">{s.value}</div>
               <div className="text-sm text-gray-500">{s.label}</div>
             </div>
           ))}
@@ -75,7 +80,7 @@ export default function ProductPage() {
       </section>
 
       <section className="max-w-5xl mx-auto px-6 py-16 text-center">
-        <p className="text-gray-400 text-sm mb-4">Interactive demo coming soon</p>
+        <p className="text-gray-500 text-sm mb-4">Interactive demo coming soon</p>
         <div className="flex justify-center gap-4">
           <Link href="/why" className="btn-primary">
             Learn More
